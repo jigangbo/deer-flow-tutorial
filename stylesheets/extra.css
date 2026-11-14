@@ -1,0 +1,95 @@
+/* ============================================================
+   DeerFlow 教程站自定义样式
+   1) 宽屏三栏布局：左侧目录贴最左 · 右侧大纲贴最右 · 内容自适应拉宽
+   2) 布局增强：侧栏内边距、代码块/表格满宽、细滚动条
+   3) 文末翻页器 .dsh-pager（配合 javascripts/pager.js）
+   ============================================================ */
+
+/* ---- 1. 宽屏三栏布局 ----
+   Material 把整页宽度限制在 .md-grid 上；flex 结构本身已是
+   [primary sidebar | content(flex-grow) | secondary sidebar] 顺序，
+   放开栅格上限即可让三栏贴边铺满。≥60em 生效，窄屏保持抽屉交互。 */
+@media screen and (min-width: 60em) {
+  .md-grid {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  /* 正文列吃满中间空间 */
+  .md-content {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  /* ---- 2. 布局增强 ---- */
+  .md-sidebar--primary {
+    padding-left: 0.4rem;
+  }
+  .md-sidebar--secondary {
+    padding-right: 0.4rem;
+  }
+  .md-content__inner {
+    margin-inline: 1.4rem;
+  }
+  .md-typeset .md-typeset__scrollwrap,
+  .md-typeset pre > code,
+  .md-typeset table:not([class]) {
+    width: 100%;
+  }
+  .md-sidebar__scrollwrap::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+/* ---- 3. 文末翻页器（上一页 / 下一页卡片按钮） ---- */
+.md-typeset .dsh-pager {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .dsh-pager__btn {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+
+.md-typeset .dsh-pager__btn--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.md-typeset .dsh-pager__dir {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .dsh-pager__title {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .dsh-pager__btn:hover {
+  border-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .dsh-pager__btn:hover .dsh-pager__title {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .dsh-pager__btn--off {
+  pointer-events: none;
+  opacity: 0.45;
+}
