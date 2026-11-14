@@ -40,6 +40,17 @@ mkdocs build     # 产物输出到 site/
 
 同步后检查 `git diff`，提交推送即可 —— GitHub Actions 会自动重建并发布到 Pages。
 
+## 源码子模块
+
+本仓库以 git 子模块（gitlink）方式链接源码仓库 [bytedance/deer-flow](https://github.com/bytedance/deer-flow)，
+固定在教程编写完成时的上游 commit——这不是 fork，只是一个指向源码仓的只读指针：
+
+```bash
+git submodule update --init --depth 1   # 需要对照源码时再拉取
+```
+
+不初始化子模块也完全不影响阅读——教程正文自带代码摘录与 `路径:行号` 引用。
+
 ## 仓库说明
 
 - `mkdocs.yml` — Material 主题（中文搜索、明暗切换、代码复制）

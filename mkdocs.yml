@@ -10,14 +10,17 @@ site_dir: "site"
 theme:
   name: material
   language: zh
+  font: false  # 零外链 CDN：禁用 Google Fonts（国内不可达且阻塞渲染），使用系统字体栈
   palette:
     - scheme: default
       primary: indigo
+      accent: indigo
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
       primary: indigo
+      accent: indigo
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -54,5 +57,4 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
-  - javascripts/mathjax.js
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/pager.js

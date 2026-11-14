@@ -25,7 +25,8 @@ done
 
 cp "$SRC/.pages" "$DST/.pages"
 mkdir -p "$DST/javascripts" "$DST/stylesheets"
-cp "$SRC/javascripts/mathjax.js" "$DST/javascripts/mathjax.js"
+rm -f "$DST"/javascripts/*.js
+cp "$SRC"/javascripts/*.js "$DST/javascripts/"
 cp "$SRC/stylesheets/extra.css" "$DST/stylesheets/extra.css"
 
 echo "Synced from: $SRC"
